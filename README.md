@@ -1,36 +1,185 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BarberShop - Профессиональный барбершоп
 
-## Getting Started
+Современное веб-приложение для барбершопа с системой онлайн-бронирования, админ-панелью и интеграцией Telegram.
 
-First, run the development server:
+## 🚀 Возможности
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Адаптивный дизайн** - Полностью responsive, mobile-first подход
+- **Онлайн-бронирование** - Календарь и система записи на прием
+- **Управление услугами** - Каталог услуг с ценами и описаниями
+- **Админ-панель** - Управление записями, услугами и настройками
+- **Telegram интеграция** - Уведомления о новых записях
+- **Профиль пользователя** - История записей и настройки
+
+## 🛠 Технологии
+
+- **Next.js 16** - React фреймворк с App Router
+- **TypeScript** - Типизированный JavaScript
+- **Tailwind CSS** - Утилитарный CSS фреймворк
+- **Lucide React** - Иконки
+- **React Hook Form** - Формы с валидацией
+- **Zod** - Схемы валидации
+- **date-fns** - Работа с датами
+
+## 📁 Структура проекта
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── admin/             # Админ-панель
+│   ├── booking/           # Страница бронирования
+│   ├── contact/           # Контакты
+│   ├── pricing/           # Цены
+│   ├── profile/           # Профиль пользователя
+│   ├── services/          # Услуги
+│   └── layout.tsx         # Главный layout
+├── components/            # React компоненты
+│   ├── layout/           # Layout компоненты
+│   ├── ui/               # UI компоненты
+│   └── ...
+├── data/                 # Mock данные
+├── lib/                  # Утилиты и API
+├── types/                # TypeScript типы
+└── utils/                # Вспомогательные функции
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚀 Быстрый старт
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 1. Клонирование и установка
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Клонировать репозиторий
+git clone https://github.com/yourusername/barbershop.git
+cd barbershop
 
-## Learn More
+# Установить зависимости
+npm install
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 2. Настройка переменных окружения
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Создайте файл `.env.local` на основе `.env.example`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cp .env.example .env.local
+```
 
-## Deploy on Vercel
+Заполните переменные для Telegram интеграции:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+# Telegram Bot Configuration
+TELEGRAM_BOT_TOKEN=8440732021:AAFymCO7wPYe52_ZOSX6_0TLSZhze8DfqhQ
+TELEGRAM_CHAT_ID=8438548019
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Next.js Configuration
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+### 3. Получение Telegram токенов
+
+1. **Bot Token:**
+   - Напишите [@BotFather](https://t.me/botfather) в Telegram
+   - Создайте нового бота командой `/newbot`
+   - Скопируйте токен бота
+
+2. **Chat ID:**
+   - Добавьте бота в чат или группу
+   - Отправьте сообщение боту
+   - Перейдите по URL: `https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates`
+   - Найдите `"chat":{"id":...}` в ответе
+
+### 4. Запуск приложения
+
+```bash
+# Режим разработки
+npm run dev
+
+# Сборка для продакшена
+npm run build
+npm start
+```
+
+Приложение будет доступно на [http://localhost:3000](http://localhost:3000)
+
+## 📱 Страницы приложения
+
+- **/** - Главная страница с hero-секцией и обзором услуг
+- **/services** - Каталог услуг
+- **/pricing** - Цены и пакеты услуг
+- **/booking** - Онлайн-бронирование
+- **/contact** - Контакты и обратная связь
+- **/profile** - Профиль пользователя
+- **/admin** - Админ-панель
+
+## 🔧 Скрипты
+
+```bash
+npm run dev      # Запуск в режиме разработки
+npm run build    # Сборка для продакшена
+npm run start    # Запуск продакшен версии
+npm run lint     # Проверка ESLint
+```
+
+## 🚀 Деплой
+
+### Vercel (рекомендуется)
+
+1. Подключите репозиторий к [Vercel](https://vercel.com)
+2. Добавьте переменные окружения в настройках проекта
+3. Деплой произойдет автоматически
+
+### Другие платформы
+
+Приложение совместимо с любым хостингом, поддерживающим Next.js:
+- Netlify
+- Railway
+- DigitalOcean App Platform
+
+## 🤝 Разработка
+
+### Добавление новых услуг
+
+Отредактируйте файл `src/data/mockData.ts`:
+
+```typescript
+export const services: Service[] = [
+  // Добавьте новые услуги здесь
+  {
+    id: 'new-service',
+    name: 'Новая услуга',
+    description: 'Описание услуги',
+    duration: 60,
+    price: 2000,
+    category: 'Категория',
+  },
+]
+```
+
+### Кастомизация стилей
+
+Проект использует Tailwind CSS. Основные стили в `src/app/globals.css`.
+
+### Добавление новых страниц
+
+1. Создайте папку в `src/app/`
+2. Добавьте `page.tsx`
+3. Страница автоматически станет доступной по URL
+
+## 📞 Поддержка
+
+Если у вас возникли вопросы или проблемы:
+
+1. Проверьте [Issues](https://github.com/yourusername/barbershop/issues) на GitHub
+2. Создайте новый issue с подробным описанием проблемы
+3. Свяжитесь с разработчиком
+
+## 📄 Лицензия
+
+MIT License - см. файл [LICENSE](LICENSE) для подробностей.
+
+## 🙏 Благодарности
+
+- [Next.js](https://nextjs.org/) - React фреймворк
+- [Tailwind CSS](https://tailwindcss.com/) - CSS фреймворк
+- [Lucide](https://lucide.dev/) - Иконки
+- [Telegram Bot API](https://core.telegram.org/bots/api) - API для ботов
